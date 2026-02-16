@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surprise</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:linear-gradient(to top,#ff99cc,#660033);
+  text-align:center;
+  color:white;
+  font-family:Arial;
+}
+
+h1{
+  margin-top:40px;
+  font-size:35px;
+}
+
+/* Photo */
+.photo2{
+  width:220px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 0 25px white;
+}
+
+/* Back Button */
+.back{
+  position:fixed;
+  top:20px;
+  left:20px;
+  padding:8px 15px;
+  background:white;
+  color:#660033;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+/* Stars */
+.star{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:blink 1s infinite alternate;
+}
+
+@keyframes blink{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  width:40px;
+  height:60px;
+  border-radius:50%;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back">⬅ Back</button>
+</a>
+
+<h1>Happy Birthday Again 🎉🎂</h1>
+
+<img src="photo2.jpg" class="photo2">
+
+<audio autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Stars
+for(let i=0;i<100;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  document.body.appendChild(star);
+}
+
+// Balloons
+let colors=["red","blue","yellow","green","pink"];
+for(let i=0;i<15;i++){
+  let balloon=document.createElement("div");
+  balloon.className="balloon";
+  balloon.style.left=Math.random()*100+"vw";
+  balloon.style.background=colors[Math.floor(Math.random()*5)];
+  balloon.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(balloon);
+}
+</script>
+
+</body>
+</html>
